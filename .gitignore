@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+output/
+data/
+*.tar.zst
+*.wav
+.DS_Store
