@@ -6,3 +6,4 @@ data/
 *.tar.zst
 *.wav
 .DS_Store
+/datasets/
