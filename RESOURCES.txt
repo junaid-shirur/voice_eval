@@ -1,0 +1,44 @@
+Resources of your benchmark
+
+Use these paths in setup.sh, run.sh and the harness config.
+- Images: docker pull "<path>". EVAL_IMAGE_REGISTRY is an environment variable set on every run; Python and YAML must read it from the environment. Runs are already logged in to Harbor and cannot reach Docker Hub.
+- Files: object keys in the bucket $S3__BUCKET. Download them with the s3_get.sh helper from section 17.4 of the onboarding guide.
+
+## testfile (37 files)
+evals-resource/testfile/juspay_stt_primary_v1/archives/as.tar.zst
+evals-resource/testfile/juspay_stt_primary_v1/archives/bn.tar.zst
+evals-resource/testfile/juspay_stt_primary_v1/archives/gu.tar.zst
+evals-resource/testfile/juspay_stt_primary_v1/archives/hi.tar.zst
+evals-resource/testfile/juspay_stt_primary_v1/archives/kn.tar.zst
+evals-resource/testfile/juspay_stt_primary_v1/archives/ml.tar.zst
+evals-resource/testfile/juspay_stt_primary_v1/archives/mr.tar.zst
+evals-resource/testfile/juspay_stt_primary_v1/archives/or.tar.zst
+evals-resource/testfile/juspay_stt_primary_v1/archives/pa.tar.zst
+evals-resource/testfile/juspay_stt_primary_v1/archives/ta.tar.zst
+evals-resource/testfile/juspay_stt_primary_v1/archives/te.tar.zst
+evals-resource/testfile/juspay_stt_primary_v1/dataset.json
+evals-resource/testfile/juspay_stt_primary_v1/manifests/as.jsonl
+evals-resource/testfile/juspay_stt_primary_v1/manifests/bn.jsonl
+evals-resource/testfile/juspay_stt_primary_v1/manifests/gu.jsonl
+evals-resource/testfile/juspay_stt_primary_v1/manifests/hi.jsonl
+evals-resource/testfile/juspay_stt_primary_v1/manifests/kn.jsonl
+evals-resource/testfile/juspay_stt_primary_v1/manifests/ml.jsonl
+evals-resource/testfile/juspay_stt_primary_v1/manifests/mr.jsonl
+evals-resource/testfile/juspay_stt_primary_v1/manifests/or.jsonl
+evals-resource/testfile/juspay_stt_primary_v1/manifests/pa.jsonl
+evals-resource/testfile/juspay_stt_primary_v1/manifests/ta.jsonl
+evals-resource/testfile/juspay_stt_primary_v1/manifests/te.jsonl
+evals-resource/testfile/juspay_stt_primary_v1/README.md
+evals-resource/testfile/juspay_stt_primary_v1/sample_11/audio/as_test-00001-of-00002-000266.wav
+evals-resource/testfile/juspay_stt_primary_v1/sample_11/audio/bn_bengali-test-00000-of-00001-00000.wav
+evals-resource/testfile/juspay_stt_primary_v1/sample_11/audio/gu_gujarati-test-00000-of-00001-00000.wav
+evals-resource/testfile/juspay_stt_primary_v1/sample_11/audio/hi_test-00000-of-00004-00000.wav
+evals-resource/testfile/juspay_stt_primary_v1/sample_11/audio/kn_test-00002-of-00009-001463.wav
+evals-resource/testfile/juspay_stt_primary_v1/sample_11/audio/ml_malayalam-test-00000-of-00001-00000.wav
+evals-resource/testfile/juspay_stt_primary_v1/sample_11/audio/mr_test-00002-of-00003-001852.wav
+evals-resource/testfile/juspay_stt_primary_v1/sample_11/audio/or_test-00001-of-00003-001064.wav
+evals-resource/testfile/juspay_stt_primary_v1/sample_11/audio/pa_test-00000-of-00001-001417.wav
+evals-resource/testfile/juspay_stt_primary_v1/sample_11/audio/ta_tamil-test-00000-of-00001-00000.wav
+evals-resource/testfile/juspay_stt_primary_v1/sample_11/audio/te_telugu-test-00000-of-00001-00000.wav
+evals-resource/testfile/juspay_stt_primary_v1/sample_11/manifest.jsonl
+evals-resource/testfile/juspay_stt_primary_v1/SHA256SUMS

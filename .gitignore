@@ -7,3 +7,4 @@ data/
 *.wav
 .DS_Store
 /datasets/
+*.zip

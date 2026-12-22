@@ -47,26 +47,25 @@ juspay_stt_primary_v1/
 Each archive contains `manifest.jsonl` plus `audio/*.wav`.  The manifest
 `audio` fields are relative to the extracted directory.
 
-### Upload to S3
+### S3 resource (dashboard-managed)
 
-Target prefix:
+The dataset is stored through the eval page's **Resources** section; S3
+credentials and the endpoint are injected into the run pod, not configured on a
+laptop.  The uploaded resource set is `testfile`, and the 37 keys are recorded
+in [`RESOURCES.txt`](RESOURCES.txt).
+
+Key prefix:
 
 ```text
-s3://xyne-eval-dashboard/voice-evals/stt-primary-v1/
+evals-resource/testfile/juspay_stt_primary_v1/
 ```
 
-Upload the contents of the exported folder, preserving `archives/`:
+`setup.sh` defaults `STT_S3_PREFIX` to this prefix.  It fetches
+`dataset.json` and `archives/*.tar.zst`; the manifests, sample and checksum
+file are optional extras.  Keep the bucket private — these are internal/sealed
+evaluation sets.
 
-```bash
-aws s3 cp --recursive ./juspay_stt_primary_v1/ \
-  s3://xyne-eval-dashboard/voice-evals/stt-primary-v1/
-```
-
-`setup.sh` only needs `dataset.json` and `archives/*.tar.zst`; the manifests,
-sample and checksum file are optional extras.  Keep the bucket private — these
-are internal/sealed evaluation sets.
-
-The S3 bucket is owned by the platform/SRE team.  If the prefix changes, set
+The dashboard/SRE team owns the bucket.  If the resource path changes, set
 `STT_S3_PREFIX` when running `setup.sh`.
 
 ## Scripts
@@ -84,9 +83,9 @@ S3__ENDPOINT
 S3__BUCKET
 S3__ACCESS_KEY
 S3__SECRET_KEY
-S3__REGION             # optional, default us-east-1
+S3__REGION             # optional, default default
 EVAL_CA_BUNDLE         # optional
-STT_S3_PREFIX          # optional, default voice-evals/stt-primary-v1
+STT_S3_PREFIX          # optional, default evals-resource/testfile/juspay_stt_primary_v1
 STT_DATA_DIR           # optional, default /tmp/voice-evals/stt-primary-v1
 ```
 
@@ -211,14 +210,14 @@ name:        Juspay STT Quality — 11 Indian Languages (Primary v1)
 repo_url:    <this repo>
 branch:      main
 commit_sha:  <pinned commit>
-machine_type: n2-standard-8
+machine_type: n2-standard-4
 model:       openai/juspay_stt_alpha_v1
-input_params:
-  model        text    required, default openai/juspay_stt_alpha_v1
-  concurrency  number  default 8, min 1, max 16
-  languages    text    default all
-  limit        number  default 0
+input_params: see input_params.json
 ```
+
+`input_params.json` is the reference dashboard form schema. The dashboard stores
+the authoritative copy in the eval row; keep them in sync. It exposes `model`,
+`base_url`, `concurrency`, `languages`, `limit`, and `min_coverage`.
 
 The dashboard's standard `model` field binds to the selected model version.  If
 `openai/juspay_stt_alpha_v1` is not in the model catalog, create/link that alias

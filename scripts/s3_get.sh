@@ -13,7 +13,7 @@ DEST="${2:?usage: s3_get.sh <key> <dest>}"
 
 ENDPOINT="${S3__ENDPOINT%/}"
 BUCKET="${S3__BUCKET%/}"
-REGION="${S3__REGION:-us-east-1}"
+REGION="${S3__REGION:-default}"
 HOST="${ENDPOINT#*://}"
 HOST="${HOST%%/*}"
 export NO_PROXY="${NO_PROXY:+$NO_PROXY,}$HOST"

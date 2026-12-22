@@ -1,0 +1,54 @@
+{
+  "fields": [
+    {
+      "name": "model",
+      "type": "text",
+      "label": "STT model",
+      "required": true,
+      "default": "openai/juspay_stt_alpha_v1"
+    },
+    {
+      "name": "base_url",
+      "type": "text",
+      "label": "Grid base URL",
+      "default": "https://grid.ai.juspay.net/v1"
+    },
+    {
+      "name": "concurrency",
+      "type": "number",
+      "label": "Concurrency",
+      "default": 8,
+      "constraints": {
+        "min": 1,
+        "max": 32
+      }
+    },
+    {
+      "name": "languages",
+      "type": "text",
+      "label": "Languages",
+      "default": "all",
+      "description": "all or comma-separated ISO codes"
+    },
+    {
+      "name": "limit",
+      "type": "number",
+      "label": "Limit per language",
+      "default": 0,
+      "constraints": {
+        "min": 0
+      },
+      "description": "0 = full set; 1 = smoke"
+    },
+    {
+      "name": "min_coverage",
+      "type": "number",
+      "label": "Minimum coverage",
+      "default": 0.99,
+      "constraints": {
+        "min": 0,
+        "max": 1
+      }
+    }
+  ]
+}

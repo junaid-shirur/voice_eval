@@ -5,7 +5,7 @@ set -u
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 DATA_DIR="${STT_DATA_DIR:-/tmp/voice-evals/stt-primary-v1}"
-S3_PREFIX="${STT_S3_PREFIX:-voice-evals/stt-primary-v1}"
+S3_PREFIX="${STT_S3_PREFIX:-evals-resource/testfile/juspay_stt_primary_v1}"
 S3_PREFIX="${S3_PREFIX%/}"
 
 # Keep package-manager and download progress visible in the dashboard log.
